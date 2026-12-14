@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Executive Business Performance | Caleb Underdown</title><link rel="icon" href="cu.svg"><link rel="stylesheet" href="performance.css"><script src="finance.js" defer></script><script src="performance.js" defer></script><link rel="stylesheet" href="insights.css"></head>
+<body><header><div class="wrap row"><a class="brand" href="https://caleb-underdown.caleb-underdown.chatgpt.site/#project"><img width="50" src="cu.svg" alt="Caleb Underdown"><span>← Portfolio</span></a><div class="row"><span class="tag">Fictional company &amp; data</span><button id="guide">Methodology</button></div></div></header>
+<main class="wrap">
+<div class="title row"><div><p class="kicker">Cedar Ridge Supply &nbsp; / &nbsp; FY 2026</p><h1>Executive business performance<span>.</span></h1><p>Commercial supply distribution · September close · USD</p></div>
+<div class="row actions"><button id="csv"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</button><a href="#plan" class="primary">Model Q4 ↓</a></div></div>
+<div class="row filters"><div class="tabs" id="time" role="group" aria-label="Reporting period"><button data-time="ytd">Jan–Sep actuals</button><button data-time="q3">Q3 actuals</button><button data-time="q4">Q4 forecast</button><button data-time="fy">Full year</button></div>
+<div class="row"><label for="region">Region</label><select id="region"><option value="All">All regions</option></select><button id="reset">Reset</button></div></div>
+<section class="tiles" id="tiles" aria-label="Performance against budget"></section>
+<div class="charts"><section class="panel"><div class="row charthead"><h2>Monthly performance</h2><select id="metric" aria-label="Chart metric"><option value="sales">Revenue</option><option value="cost">Total expenses</option><option value="profit">Operating profit</option><option value="margin">Operating margin</option></select></div>
+<div class="legend"><i></i>Actual<i></i>Forecast<i></i>Budget</div>
+<div id="plot"></div><p id="readout" aria-live="polite"></p></section>
+<section class="panel"><h2>Profit drivers</h2><p class="sub" id="driverSub"></p><div id="drivers"></div><div id="net" class="row"></div></section></div>
+<section class="summary"><div><h2 id="takeaway"></h2><p id="why"></p></div><a href="#statement">View breakdown ↓</a></section>
+<section class="panel" id="plan"><div class="row charthead"><div><p class="kicker">Scenario planning</p><h2>What could change by December?</h2></div><div class="tabs" id="presets" role="group" aria-label="Forecast scenario"><button data-preset="Downside">Downside</button><button data-preset="Base">Base</button><button data-preset="Upside">Upside</button></div></div>
+<p class="sub">Adjust October–December assumptions against the Q4 budget. January–September actuals stay fixed.</p>
+<div class="planner"><div class="sliders">
+<label>Revenue vs. budget <output id="v0"></output><input aria-label="Revenue vs. budget" type="range" min="-15" max="15" step=".5" id="s0"></label>
+<label>Gross margin change <output id="v1"></output><input aria-label="Gross margin change" type="range" min="-5" max="5" step=".25" id="s1"></label>
+<label>Operating expenses vs. budget <output id="v2"></output><input aria-label="Operating expenses vs. budget" type="range" min="-10" max="15" step=".5" id="s2"></label></div>
+<div class="outlook" aria-live="polite" id="outlook"></div></div></section>
+<section class="ins"><h2>Which Q4 change matters most?</h2><p>Full-year operating profit impact for the selected region. Change one Q4 assumption at a time, holding the other two fixed.</p><div id="sensitivity"></div><p><a href="performance.pdf" download>Download the company-wide September brief ↓</a></p></section><section class="panel" id="statement"><div class="row charthead"><h2>Income statement</h2><span class="sub" id="context"></span></div><div class="scroll"><table><thead><tr><th>Line item</th><th id="basis">Actual</th><th>Budget</th><th>Variance</th><th>Variance %</th></tr></thead><tbody id="pnl"></tbody></table></div><p class="sub">Variance is reported minus budget. Lower expenses are favorable. Margin differences are in percentage points (pp).</p></section>
+<section class="panel"><h2>Regional performance</h2><p class="sub" id="regionInfo"></p><div class="scroll"><table><thead><tr><th>Region</th><th>Revenue</th><th>Operating profit</th><th>Margin</th><th>Profit vs. budget</th></tr></thead><tbody id="regions"></tbody></table></div></section>
+<footer>Caleb Underdown · Fictional business simulation · No employer or customer data</footer>
+</main><dialog aria-labelledby="guideTitle"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="guideTitle">Behind the numbers</h2>
+<p>Cedar Ridge Supply is a fictional distributor with four regions. The model contains 48 monthly regional budgets and 36 simulated actuals. Q4 is a scenario, not a prediction based on real company records.</p>
+<p><b>Operating profit</b> equals sales less product costs, payroll, freight and overhead. Gross margin excludes payroll, freight and overhead. Operating margin divides total operating profit by total revenue. Neither taxes nor interest are modeled.</p>
+<p><b>Profit drivers</b> isolate the effect of each line item on operating profit. Higher sales help, while higher costs reduce profit. The five contributions sum to the profit variance.</p>
+<p><b>Q4 assumptions</b> apply to each region’s monthly budget. Revenue and operating expenses change by a percentage. Gross margin shifts by percentage points, which determines product costs. The base case assumes 3% revenue growth over plan, a 0.5 point gross margin decline and 2% higher operating expenses.</p>
+<p><b>Full year</b> combines nine closed months with three modeled months. The chart always shows the full year with the selected period emphasized. Export includes monthly figures for the selected period and region. Calculations use whole dollars before display rounding.</p></dialog></body></html>
